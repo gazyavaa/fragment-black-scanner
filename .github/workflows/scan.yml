@@ -1,0 +1,51 @@
+name: Fragment Black Scanner
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "*/15 * * * *"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fragment-black-scanner
+  cancel-in-progress: false
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Restore scanner database
+        uses: actions/cache@v4
+        with:
+          path: .scanner
+          key: fragment-scanner-db-${{ github.run_id }}
+          restore-keys: |
+            fragment-scanner-db-
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Run scan
+        run: npm run scan:once
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          SCAN_INTERVAL_SECONDS: "900"
+          PAGE_LIMIT: "50"
+          MIN_PRICE_TON: "0"
+          MAX_PRICE_TON: "0"
+          BLACK_LIGHTNESS_MAX: "0.25"
+          BLACK_SATURATION_MAX: "0.40"
+          DATABASE_PATH: .scanner/data.sqlite
