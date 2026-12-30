@@ -9,6 +9,8 @@ on:
 
 permissions:
   contents: read
+  pages: write
+  id-token: write
 
 concurrency:
   group: fragment-black-scanner
@@ -50,3 +52,15 @@ jobs:
           BLACK_LIGHTNESS_MAX: "0.25"
           BLACK_SATURATION_MAX: "0.40"
           DATABASE_PATH: .scanner/data.sqlite
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload dashboard
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+
+      - name: Deploy dashboard
+        id: deployment
+        uses: actions/deploy-pages@v4
