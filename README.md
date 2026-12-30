@@ -36,3 +36,14 @@
 ## Распознавание цвета
 
 Цвет определяется эвристически по пикселям изображения. Пороговые значения требуют проверки на реальных карточках Fragment; возможны ошибки классификации.
+
+
+## Web dashboard (GitHub Pages)
+
+The mobile dashboard lives in `public/index.html`. It reads `public/data.json`, which is generated after a successful scan. GitHub Actions publishes the `public` directory to GitHub Pages; no Render service is required for the static interface.
+
+Expected URL: https://gazyavaa.github.io/fragment-black-scanner/
+
+The minimum and maximum TON fields are browser-side filters for the published catalog. They do not change scanner-side Telegram notification thresholds. GitHub Pages must be available/enabled for the repository and the workflow needs Pages write + OIDC permissions. The first deployment may take a few minutes.
+
+The dashboard is read-only: it does not expose bot tokens or Fragment cookies. Do not put secrets in `public/data.json`.
