@@ -1,5 +1,5 @@
 import "dotenv/config";
-import { mkdirSync } from "node:fs";
+import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 import { FragmentCatalog } from "./fragment.js";
 import { classifyImage } from "./color.js";
@@ -73,7 +73,14 @@ try {
     db.markNotified(item.slug);
     sent++;
   }
-  console.log(`SUMMARY listings=${items.length} black=${db.black().length} notifications=${sent}`);
+  const blackLots = db.black();
+  mkdirSync("public", { recursive: true });
+  writeFileSync("public/data.json", JSON.stringify({
+    updated_at: new Date().toISOString(),
+    total: blackLots.length,
+    items: blackLots
+  }, null, 2));
+  console.log(`SUMMARY listings=${items.length} black=${blackLots.length} notifications=${sent}`);
   if (items.length === 0) throw new Error("Fragment returned no parsed username rows. See diagnostics; parser must not report an empty catalog as a successful scan.");
 } finally {
   db.close();
