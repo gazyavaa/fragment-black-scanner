@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#11101b"><title>Fragment Black Scanner</title>
+<style>
+:root{color-scheme:dark;--bg:#100f18;--panel:#1b1927;--panel2:#242134;--text:#f7f3ff;--muted:#a9a4ba;--pink:#ff4fa3;--cyan:#69f2e2;--line:#393448}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% -5%,#492052 0,transparent 34%),radial-gradient(circle at 0 25%,#152b43 0,transparent 28%),var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
+.wrap{max-width:980px;margin:auto;padding:20px 16px 54px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:12px}.logo{width:48px;height:48px;border-radius:17px;background:linear-gradient(135deg,var(--pink),#8d5cff);display:grid;place-items:center;font-size:25px;box-shadow:0 8px 30px #ff4fa344}.brand h1{font-size:19px;margin:0}.sub{color:var(--muted);font-size:12px}.pill{border:1px solid #3c374c;border-radius:30px;padding:8px 12px;color:var(--cyan);font-size:12px}
+.hero{margin:22px 0 16px;padding:22px;border-radius:26px;background:linear-gradient(125deg,#30203f,#1b2636);border:1px solid #51405f;position:relative;overflow:hidden}.hero:after{content:"✦";position:absolute;right:22px;top:6px;font-size:84px;color:#ffffff12}.hero h2{margin:0 0 5px;font-size:25px}.hero p{margin:0;color:#c7c1d5;max-width:580px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}.stat{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px}.stat b{font-size:22px;display:block}.stat span{font-size:12px;color:var(--muted)}
+.panel{background:#191724eF;border:1px solid var(--line);border-radius:22px;padding:16px;margin:14px 0}.panel h3{margin:0 0 13px;font-size:16px}.filters{display:grid;grid-template-columns:1fr 1fr 1.1fr;gap:10px}.field label{display:block;color:var(--muted);font-size:12px;margin:0 0 6px}.field input,.field select{width:100%;border:1px solid #494359;border-radius:13px;background:#100f18;color:white;padding:12px;font:inherit;min-width:0}.actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}.btn{border:0;border-radius:13px;padding:11px 15px;font-weight:700;color:#17101e;background:linear-gradient(100deg,var(--pink),#ff9b72);cursor:pointer}.btn.secondary{background:#302c40;color:#eee;border:1px solid #514a63}.toggle{display:flex;align-items:center;gap:8px;color:#ddd;margin-top:13px;font-size:13px}.listhead{display:flex;align-items:center;justify-content:space-between;gap:10px}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.lot{background:linear-gradient(145deg,#242131,#171622);border:1px solid #403a50;border-radius:20px;padding:14px;min-width:0}.lot-top{display:flex;justify-content:space-between;gap:8px}.username{font-size:20px;font-weight:800;overflow-wrap:anywhere}.tag{font-size:10px;color:var(--cyan);background:#153b3a;padding:5px 8px;border-radius:20px;height:max-content}.price{font-size:22px;font-weight:800;margin:12px 0 2px}.meta{font-size:12px;color:var(--muted)}.open{display:block;text-align:center;text-decoration:none;background:#302a42;color:white;border:1px solid #514963;border-radius:12px;padding:10px;margin-top:13px;font-weight:700}.empty{text-align:center;color:var(--muted);padding:30px 12px}.foot{text-align:center;color:#777185;font-size:11px;margin-top:22px}
+@media(max-width:620px){.filters{grid-template-columns:1fr 1fr}.filters .field:last-child{grid-column:1/-1}.cards{grid-template-columns:1fr}.hero{padding:18px}.hero h2{font-size:22px}.stats{gap:7px}.stat{padding:10px}.stat b{font-size:18px}}
+</style></head>
+<body><main class="wrap">
+<header class="top"><div class="brand"><div class="logo">🖤</div><div><h1>Fragment Black Scanner</h1><div class="sub">BLACK USERNAME RADAR</div></div></div><div class="pill" id="status">● Загрузка</div></header>
+<section class="hero"><h2>Лови чёрные юзернеймы</h2><p>Каталог найденных лотов Fragment. Настрой диапазон цены и оставь только подходящие варианты.</p></section>
+<section class="stats"><div class="stat"><b id="total">—</b><span>Чёрных лотов</span></div><div class="stat"><b id="shown">—</b><span>Под фильтром</span></div><div class="stat"><b id="updated">—</b><span>Обновлено</span></div></section>
+<section class="panel"><h3>⚙️ Настроить поиск</h3><div class="filters">
+<div class="field"><label for="min">Цена от (TON)</label><input id="min" type="number" min="0" step="0.1" placeholder="0"></div>
+<div class="field"><label for="max">Цена до (TON)</label><input id="max" type="number" min="0" step="0.1" placeholder="Без лимита"></div>
+<div class="field"><label for="sort">Сортировка</label><select id="sort"><option value="cheap">Сначала дешевле</option><option value="expensive">Сначала дороже</option><option value="new">Сначала новые</option></select></div>
+</div><label class="toggle"><input id="auctions" type="checkbox" checked> Показывать аукционы и продажи</label><div class="actions"><button class="btn" id="apply">Применить фильтры</button><button class="btn secondary" id="reset">Сбросить</button><button class="btn secondary" id="reload">↻ Обновить</button></div></section>
+<section class="panel"><div class="listhead"><h3>🖤 Найденные лоты</h3><span class="sub" id="count"></span></div><div class="cards" id="cards"><div class="empty">Загружаю каталог…</div></div></section>
+<div class="foot">Данные обновляются сканером автоматически · Источник: Fragment.com<br>Цвет фона определяется автоматически и может требовать ручной проверки.</div>
+</main>
+<script>
+let listings=[];
+const $=id=>document.getElementById(id);
+const fmt=n=>n==null||!Number.isFinite(Number(n))?"Цена не указана":Number(n).toLocaleString("en-US",{maximumFractionDigits:3})+" TON";
+function render(){
+ const min=Number($("min").value)||0,max=Number($("max").value)||0,onlyAuctions=$("auctions").checked;
+ let arr=listings.filter(x=>{const p=Number(x.price_ton??x.min_bid_ton);return (!min||p>=min)&&(!max||p<=max)&&(!onlyAuctions||x.is_auction||x.status==="for_sale")});
+ if($("sort").value==="cheap")arr.sort((a,b)=>(a.price_ton??a.min_bid_ton??Infinity)-(b.price_ton??b.min_bid_ton??Infinity));
+ if($("sort").value==="expensive")arr.sort((a,b)=>(b.price_ton??b.min_bid_ton??0)-(a.price_ton??a.min_bid_ton??0));
+ if($("sort").value==="new")arr.sort((a,b)=>(b.first_seen||"").localeCompare(a.first_seen||""));
+ $("total").textContent=listings.length;$("shown").textContent=arr.length;$("count").textContent=arr.length+" лотов";
+ $("cards").innerHTML=arr.length?arr.map(x=>'<article class="lot"><div class="lot-top"><div class="username">'+esc(x.username||("@"+x.slug))+'</div><span class="tag">'+(x.is_auction?"АУКЦИОН":"ПРОДАЖА")+'</span></div><div class="price">'+fmt(x.price_ton??x.min_bid_ton)+'</div><div class="meta">'+(x.auction_end?"До "+new Date(Number(x.auction_end)*1000).toLocaleString("ru-RU"):"Лот на Fragment")+'</div><div class="meta">Распознавание: '+Math.round((x.confidence||0)*100)+'%</div><a class="open" href="'+escAttr(x.url||("https://fragment.com/username/"+x.slug))+'" target="_blank" rel="noopener">Открыть на Fragment ↗</a></article>').join(""):'<div class="empty">Подходящих лотов пока нет.<br>Попробуй изменить диапазон цены.</div>';
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function escAttr(s){return esc(s)}
+async function load(){ $("status").textContent="● Обновление";try{const r=await fetch("./data.json?ts="+Date.now(),{cache:"no-store"});if(!r.ok)throw Error("data.json пока не опубликован");const d=await r.json();listings=Array.isArray(d.items)?d.items:[];$("updated").textContent=d.updated_at?new Date(d.updated_at).toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"}):"—";$("status").textContent="● Онлайн";render()}catch(e){$("status").textContent="● Нет данных";$("cards").innerHTML='<div class="empty">Каталог пока не опубликован. После успешного сканирования лоты появятся здесь.</div>';$("total").textContent="0";$("shown").textContent="0"}}
+$("apply").onclick=render;$("sort").onchange=render;$("auctions").onchange=render;$("reset").onclick=()=>{$("min").value="";$("max").value="";$("sort").value="cheap";$("auctions").checked=true;render()};$("reload").onclick=load;
+load();setInterval(load,120000);
+</script></body></html>
