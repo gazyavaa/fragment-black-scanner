@@ -30,7 +30,7 @@ export function openDb(path) {
   `);
 
   return {
-    upsert: row => upsert.run(row),
+    upsert: row => upsert.run({ ...row, is_auction: row.is_auction ? 1 : 0 }),
     get: slug => db.prepare("SELECT * FROM usernames WHERE slug=?").get(slug),
     markNotified: slug => db.prepare("UPDATE usernames SET notified=1 WHERE slug=?").run(slug),
     black: () => db.prepare("SELECT * FROM usernames WHERE background='black' ORDER BY price_ton ASC").all(),
