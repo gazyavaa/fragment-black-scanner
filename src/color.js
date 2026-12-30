@@ -13,10 +13,10 @@ function rgbToHsl(r, g, b) {
     h *= 60;
     if (h < 0) h += 360;
   }
-  return { h, s, l };
+  return { h, s, l, spread: d };
 }
 
-export async function classifyImage(url, lightnessMax, saturationMax) {
+export async function classifyImage(url, lightnessMax = 0.14, saturationMax = 0.12) {
   if (!url) return { color: "unknown", confidence: 0 };
   try {
     const response = await fetch(url, { signal: AbortSignal.timeout(15000) });
@@ -41,16 +41,18 @@ export async function classifyImage(url, lightnessMax, saturationMax) {
     const l = median(samples.map(x => x.l));
     const s = median(samples.map(x => x.s));
     const h = median(samples.map(x => x.h));
+    const spread = median(samples.map(x => x.spread));
 
+    // "Black" must be very dark AND nearly neutral. Dark navy/teal is not black.
     let color = "other";
-    if (l <= lightnessMax && s <= saturationMax) color = "black";
+    if (l <= lightnessMax && s <= saturationMax && spread <= 0.055) color = "black";
     else if (h >= 165 && h <= 205 && s > 0.25) color = "tiffany";
     else if (h >= 85 && h <= 160 && s > 0.20) color = "green";
 
     const confidence = color === "black"
-      ? Math.min(1, (lightnessMax - l + 0.12) / lightnessMax)
-      : 0.5;
-    return { color, confidence: Number(confidence.toFixed(2)), h: Math.round(h), s, l };
+      ? Math.min(1, Math.max(0, (lightnessMax - l + 0.04) / lightnessMax))
+      : 0;
+    return { color, confidence: Number(confidence.toFixed(2)), h: Math.round(h), s, l, spread };
   } catch (e) {
     return { color: "unknown", confidence: 0, error: e.message };
   }
