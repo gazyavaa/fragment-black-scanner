@@ -19,6 +19,26 @@ const maxPrice = Number(env.MAX_PRICE_TON || 0);
 const lightnessMax = Number(env.BLACK_LIGHTNESS_MAX || 0.25);
 const saturationMax = Number(env.BLACK_SATURATION_MAX || 0.40);
 
+async function sendAppButton() {
+  const response = await fetch(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/sendMessage`, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({
+      chat_id: env.TELEGRAM_CHAT_ID,
+      text: "🖤 Fragment Black Scanner готов. Открывай каталог и настраивай цену:",
+      reply_markup: {
+        inline_keyboard: [[{
+          text: "🚀 Открыть Fragment Black Scanner",
+          web_app: { url: "https://gazyavaa.github.io/fragment-black-scanner/" }
+        }]]
+      }
+    }),
+    signal: AbortSignal.timeout(20000)
+  });
+  const result = await response.json();
+  if (!response.ok || !result.ok) throw new Error(`Telegram Mini App button error: ${JSON.stringify(result).slice(0, 300)}`);
+}
+
 async function sendTelegram(message, url) {
   const response = await fetch(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/sendMessage`, {
     method: "POST",
@@ -80,6 +100,7 @@ try {
     total: blackLots.length,
     items: blackLots
   }, null, 2));
+  await sendAppButton();
   console.log(`SUMMARY listings=${items.length} black=${blackLots.length} notifications=${sent}`);
   if (items.length === 0) throw new Error("Fragment returned no parsed username rows. See diagnostics; parser must not report an empty catalog as a successful scan.");
 } finally {
