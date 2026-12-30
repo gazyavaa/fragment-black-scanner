@@ -16,8 +16,8 @@ const db = openDb(dbPath);
 const limit = Math.min(100, Math.max(1, Number(env.PAGE_LIMIT || 50)));
 const minPrice = Number(env.MIN_PRICE_TON || 0);
 const maxPrice = Number(env.MAX_PRICE_TON || 0);
-const lightnessMax = Number(env.BLACK_LIGHTNESS_MAX || 0.25);
-const saturationMax = Number(env.BLACK_SATURATION_MAX || 0.40);
+const lightnessMax = Number(env.BLACK_LIGHTNESS_MAX || 0.14);
+const saturationMax = Number(env.BLACK_SATURATION_MAX || 0.12);
 
 async function sendAppButton() {
   const response = await fetch(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/sendMessage`, {
